@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Para mi princesa 👑</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff0f5;--bg2:#ffd6e7;--card:#ffffffcc;--ink:#6b2346;--pink:#ff6fa5;--deep:#d6336c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1020;--bg2:#4a1d38;--card:#3a1730cc;--ink:#ffd9e8;--pink:#ff7fb0;--deep:#ff9ec4}}
+:root[data-theme="dark"]{--bg1:#2a1020;--bg2:#4a1d38;--card:#3a1730cc;--ink:#ffd9e8;--pink:#ff7fb0;--deep:#ff9ec4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:0;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.pop{position:fixed;pointer-events:none;z-index:50;font-size:26px;animation:pop 1.2s ease-out forwards}
+@keyframes pop{to{transform:translateY(-120px) scale(1.6);opacity:0}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 16px 60px}
+header{text-align:center;padding:20px 0}
+.crown{font-size:64px;display:inline-block;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 4px 6px #d6336c44)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+h1{font-family:'Dancing Script',cursive;font-size:clamp(38px,9vw,64px);margin:4px 0;color:var(--deep)}
+.sub{font-size:18px}
+.counter{display:inline-block;margin-top:14px;background:var(--card);padding:10px 18px;border-radius:30px;box-shadow:0 6px 18px #d6336c22;font-weight:600}
+section{background:var(--card);backdrop-filter:blur(6px);border-radius:26px;padding:20px;margin:22px 0;box-shadow:0 10px 30px #d6336c22}
+h2{font-family:'Dancing Script',cursive;font-size:34px;margin:0 0 12px;color:var(--deep)}
+button{font:inherit;cursor:pointer;border:0;border-radius:24px;padding:9px 18px;background:linear-gradient(135deg,var(--pink),var(--deep));color:#fff;box-shadow:0 4px 12px #d6336c55}
+button:active{transform:scale(.95)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:6px}
+.polaroid{background:#fff;padding:8px 8px 10px;border-radius:6px;box-shadow:0 6px 14px #0003;position:relative;transform:rotate(var(--r,0deg));transition:.3s;color:#6b2346;text-align:center}
+.polaroid:hover{transform:rotate(0) scale(1.07);z-index:3}
+.polaroid img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:3px}
+.ph{background:linear-gradient(135deg,#ffd6e7,#ffb3d1);display:flex;align-items:center;justify-content:center;font-size:40px}
+.polaroid small{display:block;margin-top:6px;font-family:'Dancing Script',cursive;font-size:18px}
+.polaroid::after{content:'🌸';position:absolute;top:-10px;left:-8px;font-size:22px}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:14px}
+.env{background:linear-gradient(135deg,#fff,#ffe3ee);border:2px solid var(--pink);border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;transition:.25s;color:#6b2346}
+.env:hover{transform:translateY(-5px) rotate(-2deg)}
+.env b{display:block;font-size:34px}
+.env span{font-family:'Dancing Script',cursive;font-size:20px}
+.modal{position:fixed;inset:0;background:#0006;z-index:40;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.paper{background:#fff8fb;color:#6b2346;max-width:440px;width:100%;border-radius:18px;padding:26px;border:3px double var(--pink);animation:open .4s;max-height:85vh;overflow:auto;white-space:pre-wrap}
+.paper h3{font-family:'Dancing Script',cursive;font-size:32px;margin:0 0 10px;color:#d6336c}
+@keyframes open{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.big{text-align:center;font-size:28px;letter-spacing:6px;margin-top:18px}
+.end{text-align:center;font-family:'Dancing Script',cursive;font-size:26px;color:var(--deep)}
+.tools{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="crown">👑</div>
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="counter" id="days" hidden></div>
+</header>
+
+<section id="secMusic">
+  <h2>🎵 Nuestra música</h2>
+  <div class="row">
+    <button id="box">▶ Caja musical</button>
+    <button id="songBtn" hidden>🎶 Nuestra canción</button>
+  </div>
+  <audio id="aud" loop></audio>
+</section>
+
+<section id="secPics">
+  <h2>📸 Nuestros recuerdos</h2>
+  <div class="gallery" id="gal"></div>
+</section>
+
+<section id="secLetters">
+  <h2>💌 Cartitas para ti</h2>
+  <div class="letters" id="letters"></div>
+</section>
+
+<div class="big">💗 🌹 👑 🌸 💗</div>
+<p class="end" id="end"></p>
+</main>
+
+<div class="modal" id="modal"><div class="paper" id="paper"></div></div>
+<div class="tools"><button id="theme" style="background:var(--card);color:var(--deep)">🌙</button></div>
+
+<script>
+/* ============================================================
+   ✏️ AQUÍ EDITAS TODO — solo con código, la página no se edita
+   ============================================================ */
+const CONFIG = {
+  titulo: "Para mi princesa hemocha",
+  subtitulo: "Eres todo lo que siempre quise 💖",
+  mensajeFinal: "Felices 2 meses mi vidaaa ✨",
+
+  // Fecha en que empezaron (formato AAAA-MM-DD). Déjala "" para ocultar el contador.
+  fechaInicio: "2026-10-08",
+
+  // Canción: ruta a tu archivo (ej. "musica/cancion.mp3"). Déjala "" si no quieres.
+  cancion: "musica/Perfecta.mp3",
+
+  // Fotos: pon tus imágenes en la carpeta "fotos/" y agrégalas aquí.
+  fotos: [
+    { src: "fotos/1.jpeg", texto: "Primer foto" },
+    { src: "fotos/2.jpeg", texto: "Foto favorita" },
+    { src: "fotos/3.jpeg", texto: "Nosotros" }
+  ],
+
+  // Cartas: cada una es un sobre. Usa \n para saltos de línea.
+  cartas: [
+    { titulo: "Abre cuando me extrañes", texto: "Mi amor,\n\nCierra los ojos y piensa en nosotros abrazados. Aunque estemos lejos, mi corazón siempre te encuentra y te lleva presente donde sea que vaya. 💖\n\nTe amo." },
+    { titulo: "Por qué te amo", texto: "Te amo por todo lo que eres la mujer hermosa, tu risa, tu sonrisa, tu fortaleza y esa escencia que te hace tú. Eres mi princesa, mi hogar y mi mejor amiga. 👑" },
+    { titulo: "Una promesa", texto: "Prometo cuidarte, hacerte reír, apoyarte y elegirte cada día. Gracias por existir en mi vida. 🌹" }
+  ],
+
+  // Emojis que caen y salen al tocar la pantalla
+  emojis: ["💖","🌸","🌷","💕","🌹","👑","💗","🌺","✨"]
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+
+$('title').textContent = CONFIG.titulo;
+$('sub').textContent = CONFIG.subtitulo;
+$('end').textContent = CONFIG.mensajeFinal;
+document.title = CONFIG.titulo + " 👑";
+
+/* Pétalos y corazones */
+const EM = CONFIG.emojis;
+for (let i = 0; i < 20; i++) {
+  const s = el('span', 'fall', EM[i % EM.length]);
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.fontSize = (14 + Math.random() * 18) + 'px';
+  s.style.animationDuration = (9 + Math.random() * 10) + 's';
+  s.style.animationDelay = (-Math.random() * 15) + 's';
+  document.body.appendChild(s);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('.modal')) return;
+  const p = el('span', 'pop', EM[Math.floor(Math.random() * EM.length)]);
+  p.style.left = (e.clientX - 12) + 'px';
+  p.style.top = (e.clientY - 12) + 'px';
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 1200);
+});
+
+/* Contador */
+if (CONFIG.fechaInicio) {
+  const d = Math.floor((Date.now() - new Date(CONFIG.fechaInicio + 'T00:00:00')) / 864e5);
+  if (d >= 0) { $('days').textContent = '💖 ' + d + ' días amándote 💖'; $('days').hidden = false; }
+}
+
+/* Fotos */
+if (!CONFIG.fotos.length) $('secPics').hidden = true;
+CONFIG.fotos.forEach((f, i) => {
+  const d = el('div', 'polaroid');
+  d.style.setProperty('--r', ((i % 5) - 2) * 2.2 + 'deg');
+  const im = new Image();
+  im.alt = f.texto || 'Recuerdo';
+  im.onerror = () => im.replaceWith(el('div', 'ph', '💕'));
+  im.src = f.src;
+  d.appendChild(im);
+  if (f.texto) d.appendChild(el('small', '', f.texto));
+  $('gal').appendChild(d);
+});
+
+/* Cartas */
+if (!CONFIG.cartas.length) $('secLetters').hidden = true;
+const close = () => $('modal').classList.remove('on');
+CONFIG.cartas.forEach(c => {
+  const e = el('div', 'env');
+  e.appendChild(el('b', '', '💌'));
+  e.appendChild(el('span', '', c.titulo));
+  e.onclick = () => {
+    const p = $('paper'); p.innerHTML = '';
+    p.appendChild(el('h3', '', c.titulo));
+    p.appendChild(el('div', '', c.texto));
+    const b = el('button', '', 'Cerrar 💕'); b.style.marginTop = '16px'; b.onclick = close;
+    p.appendChild(b);
+    $('modal').classList.add('on');
+  };
+  $('letters').appendChild(e);
+});
+$('modal').onclick = e => { if (e.target.id === 'modal') close(); };
+
+/* Música */
+let ctx, playing = false, timer, step = 0;
+const NOTES = [523.25,659.25,783.99,1046.5,783.99,659.25,587.33,698.46,880,1174.66,880,698.46,523.25,659.25,783.99,659.25];
+function tone(f) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.18, ctx.currentTime + .02);
+  g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + 1.4);
+  o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.5);
+}
+function stopBox() { playing = false; clearInterval(timer); $('box').textContent = '▶ Caja musical'; }
+$('box').onclick = () => {
+  if (playing) { stopBox(); return; }
+  try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (e) { return; }
+  $('aud').pause(); $('songBtn').textContent = '🎶 Nuestra canción';
+  playing = true; $('box').textContent = '⏸ Pausar caja musical';
+  timer = setInterval(() => { tone(NOTES[step % NOTES.length]); step++; }, 420);
+};
+if (CONFIG.cancion) {
+  $('aud').src = CONFIG.cancion;
+  $('songBtn').hidden = false;
+  $('songBtn').onclick = () => {
+    const a = $('aud');
+    if (a.paused) { stopBox(); a.play().catch(() => {}); $('songBtn').textContent = '⏸ Pausar canción'; }
+    else { a.pause(); $('songBtn').textContent = '🎶 Nuestra canción'; }
+  };
+}
+
+/* Tema claro/oscuro */
+let dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+function th() { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); $('theme').textContent = dark ? '☀️' : '🌙'; }
+$('theme').onclick = () => { dark = !dark; th(); };
+th();
+</script>
+</body>
+</html>
